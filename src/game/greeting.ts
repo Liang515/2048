@@ -25,3 +25,9 @@ export function streakTitle(days: number, playedToday: boolean): string {
   if (days === 1) return "昨天有玩，今天繼續吧";
   return "今天還沒玩，來一局吧";
 }
+
+/** 把標題依逗號拆成幾段（逗號留在前段），放不下時只在逗號處換行 */
+export function titleClauses(title: string): string[] {
+  const parts = title.split("，");
+  return parts.map((part, i) => (i < parts.length - 1 ? `${part}，` : part));
+}

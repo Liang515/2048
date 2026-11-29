@@ -1,7 +1,7 @@
 import "./style.css";
 import { ConfettiEffect } from "./effects/confetti";
 import { SoundEngine } from "./effects/sound";
-import { dateLabel, greeting, streakTitle, weekdayLabel } from "./game/greeting";
+import { dateLabel, greeting, streakTitle, titleClauses, weekdayLabel } from "./game/greeting";
 import {
   computeMove,
   type Direction,
@@ -518,7 +518,14 @@ function renderStats() {
   }
 
   // 頂部的打卡卡片
-  $("streak-title").textContent = streakTitle(days, !!today);
+  $("streak-title").replaceChildren(
+    ...titleClauses(streakTitle(days, !!today)).map((text) => {
+      const clause = document.createElement("span");
+      clause.className = "streak-clause";
+      clause.textContent = text;
+      return clause;
+    }),
+  );
   $("streak-compact").textContent =
     days >= 2 && today ? `連續 ${days} 天・今天 ${today.games} 局` : streakTitle(days, !!today);
   $("streak-today").textContent = today

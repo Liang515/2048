@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dateLabel, greeting, streakTitle, weekdayLabel } from "./greeting";
+import { dateLabel, greeting, streakTitle, titleClauses, weekdayLabel } from "./greeting";
 
 describe("greeting", () => {
   it("依時段換問候語", () => {
@@ -35,5 +35,11 @@ describe("streakTitle", () => {
   });
   it("最近都沒玩", () => {
     expect(streakTitle(0, false)).toBe("今天還沒玩，來一局吧");
+  });
+
+  it("標題依逗號拆段，逗號留在前段", () => {
+    expect(titleClauses("今天還沒玩，來一局吧")).toEqual(["今天還沒玩，", "來一局吧"]);
+    expect(titleClauses("昨天有玩，今天繼續吧")).toEqual(["昨天有玩，", "今天繼續吧"]);
+    expect(titleClauses("今天開始動動腦")).toEqual(["今天開始動動腦"]);
   });
 });

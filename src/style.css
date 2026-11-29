@@ -660,6 +660,11 @@ body.dark-mode .streak-card:hover {
   font-size: 1.2rem;
   font-weight: 900;
 }
+/* 標題放不下時只在逗號處換行，不會只剩一個字掉到下一行 */
+.streak-clause {
+  display: inline-block;
+  white-space: nowrap;
+}
 .streak-icon {
   flex-shrink: 0;
   color: var(--senior-accent);
