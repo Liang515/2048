@@ -3,7 +3,7 @@
 做給家人在手機上玩的 2048 網頁版：大字、好按、沒有廣告、離線也能玩。  
 玩法取自 [Gabriele Cirulli](https://github.com/gabrielecirulli/2048) 的經典開源遊戲 2048，這個專案是自己用 TypeScript 與原生 DOM 重寫、一步步針對長輩使用習慣調整出來的練習作品。
 
-線上試玩：https://2048-drab.vercel.app
+線上試玩：https://2048-foramu.vercel.app
 
 <p align="center">
   <img src="docs/screenshot-light.png" alt="淺色模式主畫面" width="260" />
